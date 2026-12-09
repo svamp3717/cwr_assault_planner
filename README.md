@@ -1,151 +1,160 @@
 # CWR Assault Planner v203
 
-Randomized cooperative mission generator for **ArmA: Cold War Assault / Operation Flashpoint (CWA/OFP)**. Plan an operation in-game, choose the opposition, objectives, insertion and support options, and play a dynamically generated mission.
+Randomized cooperative mission for **ArmA: Cold War Assault / Operation Flashpoint (CWA/OFP)**. Originally built for Everon with WW4 Extended, the mission now supports custom terrains and three selectable asset presets through the World Config Generator.
 
-The original mission template is set on **Everon** and uses WW4 Extended. The World Config Generator can create complete mission folders for other terrains and three different asset presets, without maintaining separate gameplay scripts for each mod.
+[![Build World Config Generator EXE](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml/badge.svg?branch=main)](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml)
 
-## Downloads
+**[Downloads / Releases](https://github.com/svamp3717/cwr_assault_planner/releases)** · **[Latest build artifacts](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml)** · **[Terrain porting guide](WORLD_PORTING.md)**
 
-- [GitHub Releases](https://github.com/svamp3717/cwr_assault_planner/releases) — download `generate_world_config_gui.exe` from the Assets section of a published release when available.
-- [Windows build artifacts](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml) — development builds from successful workflow runs (GitHub sign-in is required to download Actions artifacts; artifacts are retained for 30 days).
-- [Source code](https://github.com/svamp3717/cwr_assault_planner/archive/refs/heads/main.zip) — the Everon mission template, Python tools and tests.
+## Getting started
 
-The Windows x64 executable is a standalone application with the GUI, supporting Python modules and the mission template bundled inside. It does not require a separate Python installation or repository download. It is unsigned, so Windows may display a SmartScreen warning. CWA/OFP, terrain addons and gameplay mods are not included.
+### Option 1: Generate a mission with the Windows application
 
-## Supported asset presets
+Download `generate_world_config_gui.exe` from [Releases](https://github.com/svamp3717/cwr_assault_planner/releases), when a release is available. Alternatively, open the latest successful [Windows build](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml) and download the `world-config-generator-windows-x64` artifact (GitHub sign-in may be required); extract the artifact ZIP before running the EXE.
 
-Choose an asset preset when generating a **complete mission folder**. The exporter updates the mission's editor slots, addon metadata, runtime assets, factions, arsenal and other profile-specific settings.
+The standalone 64-bit Windows application bundles Python, Tkinter, the generator's supporting modules, and the complete mission template. No separate Python installation or repository download is required. The executable is unsigned, so Windows may display a SmartScreen warning.
 
-| Preset | Game requirements | Medical and respawn behavior |
-| --- | --- | --- |
-| **Vanilla CWA** (generator default) | Stock CWA assets; no WW4 or WGL required | Optional FRevive; INSTANT respawn |
-| **WW4 + WW4 Extended** | `WW4_EXT`, `WW4_EXT_VEH`, `WW4EXT_CW` | Optional FRevive; INSTANT respawn |
-| **WGL 5.12** | Complete WGL 5.1 installation and 5.12 update | WGL medical system; GROUP respawn; FRevive disabled |
+1. Launch the application and browse to a terrain folder containing its unpacked `config.cpp`.
+2. Review the imported locations, exact world class name, base position and usable map bounds. Edit locations in the **Map editor** tab if needed.
+3. Enable **Create a complete new mission folder (copy all mission files)**.
+4. Keep the bundled mission template selected or browse to another compatible template. Choose a destination outside the template folder.
+5. Select an asset pack, set the mission name and review the placement settings. Normally leave **Use editor site_* markers** unchecked.
+6. Click **Create mission folder**. The output is named `<mission name>.<world class>/`.
+7. Copy the generated folder to your CWA/OFP user `missions` directory, open it in the editor and verify placement on the target terrain. For multiplayer, export to or install using your usual `MPMissions` workflow.
 
-The source Everon template defaults to WW4 so it can still be opened directly with the original mods. For WW4, use the following mod-folder string:
+The generator creates mission folders, not packed PBO files. It does not install terrain addons or game mods.
 
-```text
-WW4_EXT;WW4_EXT_VEH;WW4EXT_CW
-```
+### Option 2: Run the original Everon mission
 
-**Additional addons:** `editorupdate102` is used by the static artillery objective and remains a requirement. Terrain-specific addons may also be necessary. Vanilla means no WW4/WGL dependency, not necessarily a completely addon-free mission. All multiplayer clients and the server must have the appropriate terrain and selected mods installed.
+1. Download the repository source ZIP (Code → Download ZIP) or clone the repository.
+2. Copy the included [`cwr_assault_planner_v203.eden`](cwr_assault_planner_v203.eden/) folder into your CWA/OFP user `missions` directory, or use your normal multiplayer mission installation workflow.
+3. Start CWA/OFP with the WW4 Extended requirements listed below.
+4. Load the mission on Everon and configure the operation in the in-game planner.
 
-WGL missions use surviving squad members for group respawn rather than creating new soldiers. Dead AI do not respawn, and extraction only requires surviving original squad members. See [WORLD_PORTING.md](WORLD_PORTING.md#frevive-policy-by-asset-preset) for details and compatibility limitations.
+The source mission folder is already unpacked and defaults to the WW4 profile. To use Vanilla CWA or WGL, generate a new mission folder with the appropriate preset rather than editing only the runtime profile name.
 
-## Quick start
+### Option 3: Run the generator from source
 
-### Play the original Everon mission
-
-1. Download the source ZIP or clone the repository.
-2. Copy the included `cwr_assault_planner_v203.eden` folder into your CWA/OFP user `missions` directory for editor/single-player use.
-3. For multiplayer, use the editor's multiplayer export or package the mission as a PBO and place it in the appropriate `MPMissions` directory.
-4. Launch the game with the WW4 requirements above and load the mission on Everon.
-5. Configure the operation using the in-game assault planner.
-
-### Generate a mission for another terrain or asset preset
-
-1. Download and run `generate_world_config_gui.exe` from a successful build or release. Alternatively, launch the Python GUI as described below.
-2. Select an unpacked terrain folder containing its `config.cpp`. The generator imports named locations and attempts to infer the world class, base point and map bounds.
-3. Review the world class name, locations, base position and usable bounds. Use the **Map editor** tab to adjust or add locations.
-4. Enable **Create a complete new mission folder (copy all mission files)**.
-5. Select the destination folder, mission template, mission name and desired asset preset. The bundled or repository template is preselected when available.
-6. Leave **Use editor site_* markers** unchecked for the normal portable workflow. Click **Create mission folder**.
-7. Open the generated mission in the CWA/OFP editor, verify the terrain and unit placement, and save or export it for multiplayer.
-
-The result is a complete mission directory named `<mission name>.<world class>/`, for example `cwr_assault_planner_v203.Abel/` for Malden. Existing mission directories are never overwritten.
-
-To use another asset preset on Everon, follow the same procedure with Everon's terrain config. Generating only `worldConfig.sqs` does not change the asset preset.
-
-## Mission features
-
-- **Randomized operations:** locations, objectives, enemy composition, friendly support and insertion are generated when the mission starts.
-- **Co-op / multiplayer:** a WEST player squad, configurable AI squad strength and synchronized mission setup.
-- **1–5 objectives:** select from all objective types or enable a custom subset.
-- **10 objective types:** Clear Area, Destroy Strategic Target, Collect Intel, Destroy Ammo Box, Destroy Communications, Neutralize Mortar Position, Destroy Fuel Depot, Save Civilians, Steal a Vehicle and Recover Downed Pilot.
-- **Insertion methods:** on foot, truck, APC, direct paradrop or helicopter.
-- **Configurable opposition:** random, EAST or Resistance, with profile-specific factions and equipment.
-- **Enemy force controls:** infantry and vehicle strength, AI skill, fortified defenses, patrol density, aircraft frequency and reinforcement strength.
-- **Dynamic opposition:** objective and building defenders, streamed route patrols, ground and airborne reinforcements, attack aircraft, armed vehicles and scripted mortar/artillery fire.
-- **Friendly support:** up to four additional allied WEST squads, optional armored support and radio-called air support.
-- **Radio Charlie logistics:** one operation-level request for a Jeep, HMMWV, arsenal ammunition box or 5-ton transport truck, with profile-specific equivalents where applicable.
-- **Radio Bravo extraction:** call a transport helicopter to the squad leader's selected pickup point; early calls can wait for operation completion.
-- **Civilian activity:** ambient civilians, streamed traffic and parked vehicles, persistent vehicle damage/fuel and nearby vehicle availability for escort objectives.
-- **Rescue and recovery:** escort civilians or a downed pilot to a safe settlement, or recover a designated enemy vehicle. Improved destination selection and fallback objectives support smaller/custom terrains.
-- **Arsenal:** profile-specific weapons, magazines and player models, with support for player and squad AI loadouts.
-- **Medical system:** optional FRevive for Vanilla and WW4, with automatic corpse-to-shore relocation disabled by default; WGL uses its own medical system and group respawn.
-- **Mission settings:** arsenal, revival where supported, music, start time, weather and optional debug diagnostics.
-
-## World Config Generator
-
-The generator supports:
-
-- Automatic import of `class Names` locations from a terrain's `config.cpp`.
-- Editable world class, base position and usable map bounds.
-- A coordinate-based map editor for adding, moving, renaming and deleting locations.
-- Automatic scaling of placement distances for smaller maps, with manual overrides.
-- Standalone `worldConfig.sqs` generation or complete mission-folder export.
-- Relocation of editor units, markers and triggers relative to the selected base, with optional playable-unit elevation.
-- Asset preset selection with shared gameplay scripts.
-
-The map editor displays coordinates, not terrain imagery. It cannot determine whether a location is underwater, on a steep slope or obstructed. Review the generated mission in the game editor and test the selected terrain and asset preset before distributing it.
-
-See **[WORLD_PORTING.md](WORLD_PORTING.md)** for the detailed GUI, command-line and manual workflows, terrain placement settings, asset profiles and in-game validation checklist.
-
-### Run from Python source
-
-Python 3.11 is used in CI. The tools use the Python standard library, including Tkinter for the GUI (on some Linux distributions Tkinter is a separate system package).
+With Python 3.11 and Tkinter installed, run from the repository root:
 
 ```bash
 python tools/generate_world_config_gui.py
 ```
 
-For config-only generation from the command line:
+The Python tools use the standard library. The command-line generator is also available for config-only exports:
 
 ```bash
 python tools/generate_world_config.py /path/to/config.cpp -o worldConfig.sqs
 ```
 
-The generated configuration must be used with the current portable mission scripts, not an unmodified older mission build.
+See [WORLD_PORTING.md](WORLD_PORTING.md) for detailed GUI, CLI and manual workflows.
+
+## Supported asset presets and requirements
+
+| Preset | Game requirements | Medical and respawn behavior |
+| --- | --- | --- |
+| **Vanilla CWA** (default for new GUI exports) | Stock CWA assets; additional editor/terrain dependencies may remain | FRevive enabled by default, optional; instant respawn |
+| **WW4 + WW4 Extended** (source template default) | `WW4_EXT`, `WW4_EXT_VEH`, `WW4EXT_CW` | FRevive enabled by default, optional; instant respawn |
+| **WGL 5.12** | Full WarGames League 5.1 installation and 5.12 update | WGL medical system, FRevive disabled; GROUP respawn |
+
+Example WW4 mod string:
+
+```text
+WW4_EXT;WW4_EXT_VEH;WW4EXT_CW
+```
+
+**Additional dependencies:** `editorupdate102` is used by the static artillery objective. The Vanilla CWA preset removes the WW4 dependency, but is not a guarantee of an entirely addon-free mission. Custom terrains may require their own addons. Multiplayer clients and the server must have the selected mods and terrain installed.
+
+WGL exports use GROUP respawn (`respawn=4`): dead AI squad members are not replaced, and human players can take over surviving AI group members where available. Extraction requires only surviving original squad members to board. WGL compatibility is based on historical class catalogs and requires in-game validation.
+
+The selected profile controls units, factions, vehicles, weapons, magazines, arsenal/model catalogs, editor slots and displayed asset names. The gameplay scripts are shared between the presets. Asset selection is applied only during full mission exports.
+
+## Mission features
+
+- **Randomized operations:** generate locations, objectives, opposition, support and insertion after mission start.
+- **Co-op / multiplayer:** configurable WEST squad strength and synchronized mission setup.
+- **One to five objectives:** choose randomly from all ten types or enable a custom subset.
+- **Multiple insertion methods:** foot, truck, APC, direct paradrop or helicopter insertion.
+- **Configurable opposition:** EAST, Resistance or random opposition, with faction options determined by the selected asset pack.
+- **Enemy settings:** infantry and vehicle strength, AI skill, fortified defenses, patrol density, aircraft and reinforcement strength.
+- **Dynamic enemy activity:** objective and building defenders, streamed route patrols, ground and airborne reinforcements, attack aircraft and scripted mortar/artillery effects.
+- **Friendly support:** up to four additional allied WEST squads, optional armored support and radio-called air support.
+- **Radio Charlie logistics:** one operation-level delivery request for a Jeep, HMMWV, ammunition/arsenal box or 5-ton transport truck, with profile-specific vehicles and names.
+- **Radio Bravo extraction:** transport helicopter pickup at the squad leader's selected location.
+- **Civilian simulation:** ambient civilians, streamed traffic and persistent parked vehicles, including nearby civilian vehicle availability for escort objectives.
+- **Escort and recovery:** civilian rescue, pilot recovery and vehicle theft use portable settlement selection with fallback objectives if no valid destination can be found.
+- **Arsenal:** optional profile-specific weapon, magazine and player-model selection for the player and squad AI.
+- **FRevive:** optional revival and spectator system in Vanilla and WW4; automatic corpse shore recovery is off by default.
+- **Mission settings:** configurable arsenal, revival (where supported), music, start time, weather and debug diagnostics.
+
+### Objective types
+
+| | |
+| --- | --- |
+| Clear Area | Destroy Strategic Target |
+| Collect Intel | Destroy Ammo Box |
+| Destroy Communications | Neutralize Mortar Position |
+| Destroy Fuel Depot | Save Civilians |
+| Steal a Vehicle | Recover Downed Pilot |
+
+## World Config Generator
+
+The generator imports named locations from a terrain's `config.cpp` and creates a CWA-compatible `worldConfig.sqs`. It can also package a complete mission for that world.
+
+Features include:
+
+- Automatic import of `class Names` location names and coordinates.
+- Editable world class name, setup/base position and playable map bounds.
+- Interactive coordinate map for adding, moving, renaming and deleting locations, with zoom and pan.
+- Automatic scaling of placement distances and map-edge margins for smaller terrains, with manual overrides.
+- Complete mission export with editor units, markers and triggers re-centered relative to the selected base.
+- Optional playable-unit elevation override.
+- Selection of Vanilla CWA, WW4 + WW4 Extended or WGL 5.12 asset profiles.
+- Protection against overwriting existing mission folders.
+- Config-only generation for existing compatible mission templates.
+
+The map editor displays coordinates rather than terrain imagery. It cannot determine water, terrain height, roads or obstacles from the named locations alone. Keep at least six locations and choose a flat, inland base with adequate space. Always check generated missions in the CWA editor and test them in-game, especially on custom terrain and in hosted/dedicated multiplayer.
+
+For implementation details, compatibility notes and troubleshooting, see [WORLD_PORTING.md](WORLD_PORTING.md).
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| `cwr_assault_planner_v203.eden/` | Complete Everon mission template |
-| `cwr_assault_planner_v203.eden/worldConfig.sqs` | World-specific location data, base and bounds |
+| `cwr_assault_planner_v203.eden/` | Complete Everon mission and export template |
+| `cwr_assault_planner_v203.eden/worldConfig.sqs` | World locations, base, bounds and placement settings |
 | `cwr_assault_planner_v203.eden/worldPlacementFunctions.sqf` | Shared world placement helpers |
 | `cwr_assault_planner_v203.eden/assets/` | Vanilla, WW4 and WGL profiles and profile selection |
-| `tools/generate_world_config_gui.py` | Desktop GUI entry point |
-| `tools/generate_world_config.py` | Terrain config parser and generator |
-| `tools/world_map.py` | Interactive location editor |
-| `tools/mission_package.py` | Complete mission-folder export |
+| `tools/generate_world_config_gui.py` | Tkinter desktop generator |
+| `tools/generate_world_config.py` | Config parser and command-line generator |
+| `tools/world_map.py` | Interactive location map |
+| `tools/mission_package.py` | Full mission folder packaging and relocation |
 | `tools/asset_packs.py` | Asset preset selection and editor metadata |
-| `tests/` | Automated Python tests |
-| `.github/workflows/` | CI, Windows builds and release automation |
+| `tests/` | Python regression tests |
+| `WORLD_PORTING.md` | Detailed porting and compatibility guide |
 
-## Development and releases
+## Building and releasing the Windows EXE
 
-### Run tests
+Two separate workflows are available under [Actions](https://github.com/svamp3717/cwr_assault_planner/actions).
 
-```bash
-python -m unittest discover -s tests -v
-```
+| Workflow | Trigger | Output |
+| --- | --- | --- |
+| [Build World Config Generator EXE](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml) | Relevant changes pushed to `main`, or manual dispatch | Windows x64 EXE as an Actions artifact (30-day retention) |
+| [Build and Release World Config Generator EXE](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/release-world-config-exe.yml) | Manual dispatch on `main` with a new version tag | GitHub Release containing the standalone EXE and generated release notes |
 
-The full suite includes Tkinter GUI tests that require a working display. On headless Linux, install Xvfb and xauth and run:
+Both workflows use the same build process: run the full Python test suite on Linux with a virtual display, then package the GUI and mission template on Windows using PyInstaller. A failed test or build prevents publication.
 
-```bash
-xvfb-run -a python -m unittest discover -s tests -v
-```
+### Publish a new version (maintainers)
 
-Automated tests cover the generator, map editor, static mission references, profiles and exported mission folders. They do not replace in-game testing, especially on custom terrains and hosted/dedicated multiplayer.
+1. Open the **Build and Release World Config Generator EXE** workflow.
+2. Click **Run workflow**, select `main`, and enter a new version tag (for example, `v2.0.4`).
+3. Start the workflow. When tests and packaging succeed, it creates the tag at the built commit and publishes `generate_world_config_gui.exe` to [Releases](https://github.com/svamp3717/cwr_assault_planner/releases).
 
-### Build a Windows EXE
+Existing tags are rejected to avoid replacing published releases.
 
-The [Build World Config Generator EXE](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml) workflow runs automatically for relevant changes on `main` and can also be started manually. It runs the full Python test suite on Linux with Xvfb, then packages the GUI on Windows x64 using PyInstaller.
+### Build locally on Windows
 
-After a successful run, download the **world-config-generator-windows-x64** artifact and extract `generate_world_config_gui.exe`.
-
-To build locally on Windows from the repository root:
+From the repository root with 64-bit Python 3.11:
 
 ```powershell
 python -m pip install "pyinstaller>=6.11,<7"
@@ -154,18 +163,18 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed --name generate_w
 
 The executable is written to `dist/generate_world_config_gui.exe`.
 
-### Publish a GitHub Release
+## Development and testing
 
-Maintainers can use the separate [Build and Release World Config Generator EXE](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/release-world-config-exe.yml) workflow:
+Run the Python tests in an environment with a working graphical display:
 
-1. Click **Run workflow** and select `main`.
-2. Enter a new version tag (for example, `v2.0.4`).
-3. Start the workflow. It validates the tag, runs the shared test/build workflow, creates a release with generated release notes and attaches the EXE.
+```bash
+python -m unittest discover -s tests -v
+```
 
-Releases are published only after the build succeeds. Existing tags are not intentionally overwritten. Release assets remain available on the [Releases page](https://github.com/svamp3717/cwr_assault_planner/releases) until removed, unlike the temporary Actions artifacts.
+On headless Linux with Xvfb and xauth installed:
 
-## Further documentation
+```bash
+xvfb-run -a python -m unittest discover -s tests -v
+```
 
-- [World porting and asset profile guide](WORLD_PORTING.md)
-- [Build workflow](.github/workflows/build-world-config-exe.yml)
-- [Release workflow](.github/workflows/release-world-config-exe.yml)
+The tests cover parser and placement logic, map editing, mission folder exports, asset profile consistency and mission-script regressions. They do not execute the CWA/OFP engine or establish that every mod/terrain combination works in-game. Test mission startup, objectives, insertion, logistics, revival/respawn and extraction before distributing new ports.
