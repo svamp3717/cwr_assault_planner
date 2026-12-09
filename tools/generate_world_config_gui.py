@@ -44,7 +44,9 @@ class WorldConfigGui(tk.Tk):
 
         self.source_dir = tk.StringVar()
         self.output_dir = tk.StringVar()
-        default_template = Path(__file__).resolve().parent.parent / "cwr_assault_planner_v203.eden"
+        # PyInstaller extracts the bundled mission template beside the entry script.
+        template_root = Path(sys._MEIPASS) if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
+        default_template = template_root / "cwr_assault_planner_v203.eden"
         self.mission_template = tk.StringVar(value=str(default_template) if default_template.is_dir() else "")
         self.mission_name = tk.StringVar(value="cwr_assault_planner_v203")
         self.full_mission = tk.BooleanVar(value=False)
