@@ -17,17 +17,19 @@ The standalone 64-bit Windows application bundles Python, Tkinter, the generator
 1. Launch the application and browse to a terrain folder containing its unpacked `config.cpp`.
 2. Review the imported locations, exact world class name, base position and usable map bounds. To choose the base from the location list, see [Select a world location as the base](#select-a-world-location-as-the-base). Edit locations in the **Map editor** tab if needed.
 3. Enable **Create a complete new mission folder (copy all mission files)**.
-4. Keep the bundled mission template selected or browse to another compatible template. Choose a destination outside the template folder.
+4. Keep the bundled mission template selected or browse to another compatible template. Under **Output**, use the destination folder picker to select your CWA/OFP **`MPMissions` folder** for multiplayer use. Select the parent `MPMissions` directory itself, not an existing mission subfolder.
 5. Select an asset pack, set the mission name and review the placement settings. Normally leave **Use editor site_* markers** unchecked.
 6. Click **Create mission folder**. The output is named `<mission name>.<world class>/`.
-7. Copy the generated folder to your CWA/OFP user `missions` directory, open it in the editor and verify placement on the target terrain. For multiplayer, export to or install using your usual `MPMissions` workflow.
+7. The generated mission folder is now inside `MPMissions`. Launch CWA/OFP with the selected mods, open the multiplayer mission editor on the target terrain and verify the mission before hosting or exporting it as a PBO.
+
+For example, if the selected destination is `MPMissions` and the mission name is `cwr_assault_planner_v203` on Malden, the generator creates `MPMissions/cwr_assault_planner_v203.Abel/`. The exact `MPMissions` directory depends on your CWA/OFP installation and user profile. For single-player editor use only, you can select the user `missions` directory instead.
 
 The generator creates mission folders, not packed PBO files. It does not install terrain addons or game mods.
 
 ### Option 2: Run the original Everon mission
 
 1. Download the repository source ZIP (Code → Download ZIP) or clone the repository.
-2. Copy the included [`cwr_assault_planner_v203.eden`](cwr_assault_planner_v203.eden/) folder into your CWA/OFP user `missions` directory, or use your normal multiplayer mission installation workflow.
+2. Copy the included [`cwr_assault_planner_v203.eden`](cwr_assault_planner_v203.eden/) folder into your CWA/OFP `MPMissions` directory for multiplayer use. For single-player editor use, the user `missions` directory can be used instead.
 3. Start CWA/OFP with the WW4 Extended requirements listed below.
 4. Load the mission on Everon and configure the operation in the in-game planner.
 
