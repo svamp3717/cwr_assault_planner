@@ -1,0 +1,75 @@
+name: Build and Release World Config Generator EXE
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "New release tag (e.g. v2.0.4)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: world-config-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate branch and new release tag
+        env:
+          TAG: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Select the main branch when running this release workflow."
+            exit 1
+          fi
+          if [[ ! "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || ! git check-ref-format "refs/tags/$TAG"; then
+            echo "::error::Enter a valid release tag, such as v2.0.4."
+            exit 1
+          fi
+          existing=$(git ls-remote --tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "refs/tags/$TAG")
+          if [[ -n "$existing" ]]; then
+            echo "::error::Tag $TAG already exists. Choose a new release version."
+            exit 1
+          fi
+
+  build:
+    needs: validate
+    uses: ./.github/workflows/build-world-config-exe.yml
+    permissions:
+      contents: read
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download built executable
+        uses: actions/download-artifact@v4
+        with:
+          name: world-config-generator-windows-x64
+          path: dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          test -s dist/generate_world_config_gui.exe
+          existing=$(git ls-remote --tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "refs/tags/$TAG")
+          if [[ -n "$existing" ]]; then
+            echo "::error::Tag $TAG already exists. Refusing to replace an existing release."
+            exit 1
+          fi
+          gh release create "$TAG" \
+            dist/generate_world_config_gui.exe \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "World Config Generator $TAG" \
+            --generate-notes

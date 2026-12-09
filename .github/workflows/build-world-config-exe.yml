@@ -2,6 +2,7 @@ name: Build World Config Generator EXE
 
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches: [main]
     paths:
@@ -14,7 +15,21 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install virtual display for Tkinter tests
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth
+      - name: Run full Python test suite
+        run: xvfb-run -a python -m unittest discover -s tests -v
+
   build:
+    needs: test
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -26,9 +41,6 @@ jobs:
 
       - name: Install build dependency
         run: python -m pip install "pyinstaller>=6.11,<7"
-
-      - name: Run Python tests
-        run: python -m unittest discover -s tests -v
 
       - name: Build standalone Windows executable
         run: >
