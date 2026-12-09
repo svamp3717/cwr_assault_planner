@@ -1,6 +1,10 @@
 # CWR Assault Planner v203
 
-Randomized cooperative mission for **ArmA: Cold War Assault / Operation Flashpoint (CWA/OFP)**. Originally built for Everon with WW4 Extended, the mission now supports custom terrains and three selectable asset presets through the World Config Generator.
+Randomized cooperative mission for **ArmA: Cold War Assault / Operation Flashpoint (CWA/OFP)**, supporting **Vanilla CWA**, **WW4 + WW4 Extended**, and **WarGames League (WGL) 5.12**. Configure and play randomized operations with one to five objectives, selectable opposition, friendly support and multiple insertion and extraction options.
+
+Originally developed for Everon, the mission can now be exported to custom terrains using the standalone Windows **World Config Generator**. Select your preferred asset preset when creating a complete mission folder. Vanilla CWA is the default for new exports and does not require WW4; `editorupdate102` and terrain-specific addons may still be required. The included Everon source template defaults to WW4.
+
+See [Supported asset presets and requirements](#supported-asset-presets-and-requirements) for mod installation requirements and profile-specific gameplay differences.
 
 [![Build World Config Generator EXE](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml/badge.svg?branch=main)](https://github.com/svamp3717/cwr_assault_planner/actions/workflows/build-world-config-exe.yml)
 
