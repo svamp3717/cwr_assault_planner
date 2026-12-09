@@ -15,7 +15,7 @@ Download `generate_world_config_gui.exe` from [Releases](https://github.com/svam
 The standalone 64-bit Windows application bundles Python, Tkinter, the generator's supporting modules, and the complete mission template. No separate Python installation or repository download is required. The executable is unsigned, so Windows may display a SmartScreen warning.
 
 1. Launch the application and browse to a terrain folder containing its unpacked `config.cpp`.
-2. Review the imported locations, exact world class name, base position and usable map bounds. Edit locations in the **Map editor** tab if needed.
+2. Review the imported locations, exact world class name, base position and usable map bounds. To choose the base from the location list, see [Select a world location as the base](#select-a-world-location-as-the-base). Edit locations in the **Map editor** tab if needed.
 3. Enable **Create a complete new mission folder (copy all mission files)**.
 4. Keep the bundled mission template selected or browse to another compatible template. Choose a destination outside the template folder.
 5. Select an asset pack, set the mission name and review the placement settings. Normally leave **Use editor site_* markers** unchecked.
@@ -112,6 +112,20 @@ Features include:
 - Selection of Vanilla CWA, WW4 + WW4 Extended or WGL 5.12 asset profiles.
 - Protection against overwriting existing mission folders.
 - Config-only generation for existing compatible mission templates.
+
+### Select a world location as the base
+
+The base is the mission's initial setup area, not the dynamically selected insertion or extraction point. You can set it directly from the locations imported from the terrain's `config.cpp`:
+
+1. Load the terrain folder containing `config.cpp` in the World Config Generator.
+2. Open the **Locations** tab.
+3. Click a location in the table to select it, preferably one with plenty of open, flat ground nearby.
+4. Click **Use selected location as base** in the world settings above the table.
+5. Check that **Base X** and **Base Y** have updated to the selected location's coordinates. The status message confirms the selected location.
+
+For example, selecting an airport and clicking **Use selected location as base** copies that airport's imported X/Y coordinates into the base fields. You can adjust the coordinates manually if the named location is unsuitable for the setup area.
+
+When exporting a complete mission folder, the generator relocates the editor-placed units, markers and triggers relative to the selected base, preserving their horizontal offsets. The base selection does not remove the location from the imported location pool. Choose a flat inland area with enough room for the staging layout (approximately 640 × 850 m on ordinary maps), and verify the resulting placement in the CWA mission editor.
 
 The map editor displays coordinates rather than terrain imagery. It cannot determine water, terrain height, roads or obstacles from the named locations alone. Keep at least six locations and choose a flat, inland base with adequate space. Always check generated missions in the CWA editor and test them in-game, especially on custom terrain and in hosted/dedicated multiplayer.
 
